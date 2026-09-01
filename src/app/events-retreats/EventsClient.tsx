@@ -40,6 +40,7 @@ interface Event {
   cta: { label: string; href: string };
   past?: boolean;
   image?: string;          // Image path
+  albumImages?: string[];  // Gallery images for past events
   isUpcoming?: boolean;    // Show "Upcoming" badge
   accentColor?: string;    // Custom accent color override
 }
@@ -100,8 +101,14 @@ const EVENTS: Event[] = [
       "Queries welcome in Marathi, Hindi, English, and Finnish",
       "Join the WhatsApp group for course queries",
     ],
-    cta: { label: "Register now", href: "https://forms.gle/cuk6cRp69rs6oeeEA" },
+    cta: { label: "View album", href: "/contact?event=kriyayog-course-awaken-within-august-2026" },
     image: "/images/events/kriyayog-course-awaken-within-august-2026.jpeg",
+    albumImages: [
+      "/images/events/kriyayog-august-2026-album-1.jpeg",
+      "/images/events/kriyayog-august-2026-album-2.jpeg",
+      "/images/events/kriyayog-august-2026-album-3.jpeg",
+      "/images/events/kriyayog-august-2026-album-4.jpeg",
+    ],
     past: true,
     accentColor: "#B86B00",
   },
@@ -152,7 +159,7 @@ const EVENTS: Event[] = [
       "Contact: +91 9975560613",
       "Community celebration of the guru principle",
     ],
-    cta: { label: "Watch on YouTube", href: "https://www.youtube.com/@KriyayogNispruhyog" },
+    cta: { label: "Watch on YouTube", href: "https://youtu.be/QisSdb6HLLM?si=fuGNaGv1amCfIrX8" },
     image: "/images/events/guru-purnima-details.jpg",
     past: true,
     accentColor: "#D4920A",
@@ -466,6 +473,23 @@ function EventCard({ event, variants }: { event: Event; variants: Variants }) {
             className="w-full h-full object-cover object-center"
             priority={event.isUpcoming}
           />
+        </div>
+      )}
+
+      {/* Album gallery (for past events) */}
+      {event.albumImages && event.albumImages.length > 0 && (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-4 bg-[var(--bg-primary)]/30">
+          {event.albumImages.map((img, idx) => (
+            <div key={idx} className="relative w-full h-32 sm:h-40 rounded-lg overflow-hidden bg-[var(--border-soft)]/20">
+              <Image
+                src={img}
+                alt={`${event.title} - Photo ${idx + 1}`}
+                width={300}
+                height={300}
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+          ))}
         </div>
       )}
 
