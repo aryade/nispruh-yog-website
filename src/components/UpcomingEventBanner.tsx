@@ -9,7 +9,7 @@ interface UpcomingEventBannerProps {
   ctaLabel?: string;
 }
 
-export function UpcomingEventBanner({ ctaHref = 'https://forms.gle/cuk6cRp69rs6oeeEA', ctaLabel = 'Register now' }: UpcomingEventBannerProps) {
+export function UpcomingEventBanner({ ctaHref = '/contact?event=kriyayog-awaken-within-september-2026', ctaLabel = 'Get event info' }: UpcomingEventBannerProps) {
   const isExternalCta = /^https?:\/\//.test(ctaHref);
 
   return (
@@ -38,41 +38,40 @@ export function UpcomingEventBanner({ ctaHref = 'https://forms.gle/cuk6cRp69rs6o
                   color: '#FFF',
                 }}
               >
-                Upcoming course · 22-23 August 2026
+                Upcoming retreat · 19-20 September 2026
               </span>
             </div>
 
             {/* Heading */}
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-              Kriyayog Course - Awaken Within
+              Kriya Yoga Retreat — Awaken Within
             </h2>
 
             {/* Subtext */}
             <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-md">
-              A two-day introduction to Kriyayog, the ancient science of breath, with theory, guided practice, and
-              satsang.
+              Intialainen Swami Nispruh Spandan opettaa hengitys-, jooga- ja meditaatiotekniikoita yksinkertaisella ja maanläheisellä tavalla.
             </p>
 
             <p className="text-sm md:text-base text-white/90 leading-relaxed max-w-md">
-              Guided by Paramahans Swami Shri Nispruh Spandan ji, from the lineage of Mahavtaar Babaji.
+              Two days in Jyväskylä with teachings in Finnish and English, guided breathwork, yoga and meditation.
             </p>
 
             {/* Details row */}
             <div className="flex flex-col gap-3 text-white pt-2">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold">Location:</span>
-                <span className="font-medium">Espoo</span>
+                <span className="font-medium">Jyväskylä, Finland</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold">Time:</span>
-                <span className="font-medium">10:00 AM - 4:30 PM · 22-23 August</span>
+                <span className="font-medium">10:00 AM - 4:30 PM · 19-20 September</span>
               </div>
             </div>
 
             {/* Contact details */}
             <div className="pt-1">
               <p className="text-sm md:text-base text-white/80">
-                <span className="font-semibold text-white">Info:</span> Maa Nispruh Drupda +358 45 2342133 · Maa Nispruh Anugamini +358 45 3195013
+                <span className="font-semibold text-white">Info & Registration:</span> +358 41 5345161 · Maa Nispruh Tulsi (Tuula-Maria)
               </p>
             </div>
 
@@ -99,8 +98,8 @@ export function UpcomingEventBanner({ ctaHref = 'https://forms.gle/cuk6cRp69rs6o
           >
             <div className="relative w-full max-w-sm md:max-w-none">
               <Image
-                src="/images/events/kriyayog-course-awaken-within-august-2026.jpeg"
-                alt="Kriyayog Course - Awaken Within event poster"
+                src="/images/events/kriyayog-awaken-within-september-2026.jpeg"
+                alt="Kriya Yoga Retreat - Awaken Within event poster"
                 width={600}
                 height={750}
                 priority

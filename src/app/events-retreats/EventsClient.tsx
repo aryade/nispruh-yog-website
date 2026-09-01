@@ -54,6 +54,32 @@ const TYPE_COLOUR: Record<EventType, string> = {
 
 const EVENTS: Event[] = [
   {
+    id: "kriyayog-awaken-within-september-2026",
+    type: "Workshop",
+    title: "Kriya Yoga Retreat — Awaken Within",
+    subtitle: "Two days in Jyväskylä with Swami Nispruh Spandan",
+    dateLabel: "19-20 September 2026",
+    dateISO: "2026-09-19/2026-09-20",
+    location: "Jyväskylä, Finland",
+    locationDetail: "Kriya-joogaretriitti venue",
+    duration: "2 days · 10:00 AM - 4:30 PM",
+    spotsLeft: null,
+    spotsTotal: 0,
+    price: "EUR 150",
+    description:
+      "Intialainen Swami Nispruh Spandan opettaa hengitys-, jooga- ja meditaatiotekniikoita yksinkertaisella ja maanläheisellä tavalla. A retreat with Swami Nispruh Spandan teaching breathwork, yoga and meditation techniques in a grounded and accessible way.",
+    highlights: [
+      "Teachings in Finnish and English",
+      "Breathwork (pranayama) practices",
+      "Yoga and meditation techniques",
+      "Simple, grounded approach to practice",
+    ],
+    cta: { label: "Get event info", href: "/contact?event=kriyayog-awaken-within-september-2026" },
+    image: "/images/events/kriyayog-awaken-within-september-2026.jpeg",
+    isUpcoming: true,
+    accentColor: "#B86B00",
+  },
+  {
     id: "kriyayog-course-awaken-within-august-2026",
     type: "Workshop",
     title: "Kriyayog Course - Awaken Within",
@@ -76,7 +102,7 @@ const EVENTS: Event[] = [
     ],
     cta: { label: "Register now", href: "https://forms.gle/cuk6cRp69rs6oeeEA" },
     image: "/images/events/kriyayog-course-awaken-within-august-2026.jpeg",
-    isUpcoming: true,
+    past: true,
     accentColor: "#B86B00",
   },
   {
