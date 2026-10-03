@@ -54,7 +54,7 @@ export const EVENTS: Event[] = [
     ],
     cta: { label: "Get event info", href: "/contact?event=kriyayog-awaken-within-september-2026" },
     image: "/images/events/kriyayog-awaken-within-september-2026.jpeg",
-    isUpcoming: true,
+    past: true,
     accentColor: "#B86B00",
   },
   {
@@ -165,6 +165,7 @@ export const EVENTS: Event[] = [
       "Post-retreat integration support",
     ],
     cta: { label: "Reserve your place", href: "/contact?event=spring-retreat-2026" },
+    past: true,
   },
   {
     id: "pranayama-workshop-may",
@@ -188,6 +189,7 @@ export const EVENTS: Event[] = [
       "Practice notes to take home",
     ],
     cta: { label: "Book your seat", href: "/contact?event=pranayama-workshop-may" },
+    past: true,
   },
   {
     id: "satsang-april",
@@ -211,6 +213,7 @@ export const EVENTS: Event[] = [
       "Live Q&A with the teacher",
     ],
     cta: { label: "Register free", href: "/contact?event=satsang-april" },
+    past: true,
   },
   {
     id: "day-immersion-june",
@@ -234,6 +237,7 @@ export const EVENTS: Event[] = [
       "Evening sharing circle",
     ],
     cta: { label: "Apply to attend", href: "/contact?event=day-immersion-june" },
+    past: true,
   },
   {
     id: "monsoon-retreat-2026",
@@ -259,6 +263,7 @@ export const EVENTS: Event[] = [
       "Post-retreat monthly check-in call",
     ],
     cta: { label: "Express interest", href: "/contact?event=monsoon-retreat-2026" },
+    past: true,
   },
   {
     id: "northern-finland-2025",
@@ -378,6 +383,7 @@ export const EVENTS: Event[] = [
       "Community gathering",
     ],
     cta: { label: "Join us", href: "/contact?event=mantra-meditation-august" },
+    past: true,
   },
   {
     id: "satsang-march",

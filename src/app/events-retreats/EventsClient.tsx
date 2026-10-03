@@ -291,17 +291,31 @@ export default function EventsClient() {
             Upcoming
           </motion.h2>
 
-          <motion.div
-            variants={STAGGER}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-40px" }}
-            className="flex flex-col gap-8"
-          >
-            {UPCOMING.map((event) => (
-              <EventCard key={event.id} event={event} variants={FADE_UP} />
-            ))}
-          </motion.div>
+          {UPCOMING.length > 0 ? (
+            <motion.div
+              variants={STAGGER}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-40px" }}
+              className="flex flex-col gap-8"
+            >
+              {UPCOMING.map((event) => (
+                <EventCard key={event.id} event={event} variants={FADE_UP} />
+              ))}
+            </motion.div>
+          ) : (
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
+              viewport={{ once: true }}
+              className="text-[0.95rem] leading-[1.85] text-[var(--text-muted)] max-w-[52ch]"
+            >
+              No upcoming events are scheduled at the moment. New gatherings are
+              announced by email — join the mailing list below to be the first
+              to know.
+            </motion.p>
+          )}
         </div>
       </section>
 
