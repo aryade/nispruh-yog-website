@@ -24,6 +24,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return Response.json(
+        { error: "Please provide a valid email address" },
+        { status: 400 }
+      );
+    }
+
     const escapedName = escapeHtml(name);
     const escapedEmail = escapeHtml(email);
     const escapedMessage = escapeHtml(message);
@@ -63,7 +70,7 @@ export async function POST(request: Request) {
     // Send confirmation email to the user
     const userEmailResponse = await resend.emails.send({
       from: fromEmail,
-      to: escapedEmail,
+      to: email,
       subject: "Thank you for reaching out to Nispruhyog",
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #333;">

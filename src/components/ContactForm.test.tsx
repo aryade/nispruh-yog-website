@@ -142,9 +142,9 @@ describe("ContactForm", () => {
     render(<ContactForm searchParams={{ program: "meditation" }} />);
 
     await waitFor(() => {
-      const interestInput = screen.getByDisplayValue(/meditation/i) as HTMLInputElement;
+      const interestInput = screen.getByDisplayValue(/weekly meditation sessions/i) as HTMLInputElement;
       expect(interestInput).toBeInTheDocument();
-      expect(interestInput).toBeDisabled();
+      expect(interestInput).toHaveAttribute("readonly");
     });
   });
 
@@ -152,9 +152,20 @@ describe("ContactForm", () => {
     render(<ContactForm searchParams={{ event: "spring-retreat-2026" }} />);
 
     await waitFor(() => {
-      const interestInput = screen.getByDisplayValue(/spring retreat 2026/i) as HTMLInputElement;
+      const interestInput = screen.getByDisplayValue(/spring silent retreat/i) as HTMLInputElement;
       expect(interestInput).toBeInTheDocument();
-      expect(interestInput).toBeDisabled();
+      expect(interestInput).toHaveAttribute("readonly");
+    });
+  });
+
+  it("resolves the upcoming event slug to its full title and date", async () => {
+    render(<ContactForm searchParams={{ event: "timeless-path-of-yog-october-2026" }} />);
+
+    await waitFor(() => {
+      const interestInput = screen.getByDisplayValue(
+        /explore the timeless path of yog — 30 october 2026/i
+      ) as HTMLInputElement;
+      expect(interestInput).toBeInTheDocument();
     });
   });
 

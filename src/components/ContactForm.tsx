@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState, useEffect } from "react";
+import { EVENTS } from "../app/events-retreats/eventsData";
 
 type ResponseState = {
   status: "idle" | "loading" | "success" | "error";
@@ -9,6 +10,25 @@ type ResponseState = {
 
 interface ContactFormProps {
   searchParams?: Record<string, string | string[] | undefined>;
+}
+
+const PROGRAM_TITLES: Record<string, string> = {
+  meditation: "Weekly Meditation Sessions",
+  "kriya-course": "Kriyayog Course",
+  "one-to-one": "One-to-One Mentorship",
+};
+
+function resolveSubject(slug: string, kind: "event" | "program"): string {
+  if (kind === "event") {
+    const event = EVENTS.find((e) => e.id === slug);
+    if (event) return `${event.title} — ${event.dateLabel}`;
+  } else if (PROGRAM_TITLES[slug]) {
+    return PROGRAM_TITLES[slug];
+  }
+  return slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
 }
 
 export function ContactForm({ searchParams }: ContactFormProps) {
@@ -20,15 +40,13 @@ export function ContactForm({ searchParams }: ContactFormProps) {
 
   useEffect(() => {
     if (searchParams) {
-      const program = searchParams.program;
       const event = searchParams.event;
-      const prefill = event || program;
+      const program = searchParams.program;
 
-      if (prefill) {
-        const formatted = typeof prefill === "string"
-          ? prefill.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
-          : "";
-        setSubject(formatted);
+      if (typeof event === "string" && event) {
+        setSubject(resolveSubject(event, "event"));
+      } else if (typeof program === "string" && program) {
+        setSubject(resolveSubject(program, "program"));
       }
     }
   }, [searchParams]);
@@ -70,7 +88,7 @@ export function ContactForm({ searchParams }: ContactFormProps) {
       {subject && (
         <label>
           Interest
-          <input type="text" value={subject} disabled className="disabled" />
+          <input type="text" value={subject} readOnly className="disabled" />
         </label>
       )}
       <label>

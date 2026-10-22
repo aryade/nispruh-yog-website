@@ -64,13 +64,13 @@ function EventCard({ event, variants }: { event: Event; variants: Variants }) {
 
       {/* Image (if present) */}
       {event.image && (
-        <div className="relative w-full h-72 sm:h-80 md:h-96 bg-[var(--border-soft)]/20">
+        <div className="relative w-full flex justify-center bg-[var(--border-soft)]/20">
           <Image
             src={event.image}
             alt={event.title}
             width={800}
             height={1000}
-            className="w-full h-full object-cover object-center"
+            className="w-auto h-auto max-h-[34rem] sm:max-h-[40rem] object-contain"
             priority={event.isUpcoming}
           />
         </div>

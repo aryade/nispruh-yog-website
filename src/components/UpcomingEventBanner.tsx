@@ -9,14 +9,15 @@ interface UpcomingEventBannerProps {
   ctaLabel?: string;
 }
 
-export function UpcomingEventBanner({ ctaHref = '/contact?event=kriyayog-awaken-within-september-2026', ctaLabel = 'Get event info' }: UpcomingEventBannerProps) {
+export function UpcomingEventBanner({ ctaHref = '/contact?event=timeless-path-of-yog-october-2026', ctaLabel = 'Get event info' }: UpcomingEventBannerProps) {
   const isExternalCta = /^https?:\/\//.test(ctaHref);
 
   return (
     <section
+      aria-labelledby="upcoming-event-banner-heading"
       className="relative py-12 md:py-20 overflow-hidden"
       style={{
-        background: 'linear-gradient(135deg, #4a2a00 0%, #8c5a10 100%)',
+        background: 'linear-gradient(135deg, #1F4A2E 0%, #3E6B45 60%, #5F7A61 100%)',
       }}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -38,41 +39,39 @@ export function UpcomingEventBanner({ ctaHref = '/contact?event=kriyayog-awaken-
                   color: '#FFF',
                 }}
               >
-                Upcoming retreat · 19-20 September 2026
+                Upcoming discourse · 30 October 2026
               </span>
             </div>
 
             {/* Heading */}
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-              Kriya Yoga Retreat — Awaken Within
+            <h2 id="upcoming-event-banner-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
+              Explore the Timeless Path of Yog
             </h2>
 
             {/* Subtext */}
             <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-md">
-              Intialainen Swami Nispruh Spandan opettaa hengitys-, jooga- ja meditaatiotekniikoita yksinkertaisella ja maanläheisellä tavalla.
+              Explore the 5,000-year-old Yog tradition with Paramhans Shri Nispruh Spandan,
+              an enlightened Kriyayogi in the sacred lineage of Mahavatar Babaji.
             </p>
 
             <p className="text-sm md:text-base text-white/90 leading-relaxed max-w-md">
-              Two days in Jyväskylä with teachings in Finnish and English, guided breathwork, yoga and meditation.
+              Open session — all are welcome. Discover Kriyayog and spiritual traditions.
             </p>
 
             {/* Details row */}
             <div className="flex flex-col gap-3 text-white pt-2">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold">Location:</span>
-                <span className="font-medium">Jyväskylä, Finland</span>
+                <span className="font-medium">Espoo International School, Class B208</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-semibold">Address:</span>
+                <span className="font-medium">Lillhemtintie 1, 02250 Espoo</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold">Time:</span>
-                <span className="font-medium">10:00 AM - 4:30 PM · 19-20 September</span>
+                <span className="font-medium">17:00 – 19:00 · 30 October 2026</span>
               </div>
-            </div>
-
-            {/* Contact details */}
-            <div className="pt-1">
-              <p className="text-sm md:text-base text-white/80">
-                <span className="font-semibold text-white">Info & Registration:</span> +358 41 5345161 · Maa Nispruh Tulsi (Tuula-Maria)
-              </p>
             </div>
 
             {/* Button */}
@@ -98,10 +97,10 @@ export function UpcomingEventBanner({ ctaHref = '/contact?event=kriyayog-awaken-
           >
             <div className="relative w-full max-w-sm md:max-w-none">
               <Image
-                src="/images/events/kriyayog-awaken-within-september-2026.jpeg"
-                alt="Kriya Yoga Retreat - Awaken Within event poster"
+                src="/images/events/timeless-path-of-yog-october-2026.jpeg"
+                alt="Explore the Timeless Path of Yog — discourse by Paramhans Swami Nispruh Spandan, 30 October 2026, Espoo International School"
                 width={600}
-                height={750}
+                height={850}
                 priority
                 className="w-full h-auto rounded-lg shadow-2xl"
                 style={{
