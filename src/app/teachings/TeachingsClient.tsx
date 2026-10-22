@@ -115,6 +115,7 @@ const ARTICLES = [
     excerpt:
       "In Kriyayog, the breath is not a relaxation tool — it is the vehicle of consciousness itself. We explore how the ancient pranayamas work directly with the sushumna nadi.",
     href: "/teachings/pranayama",
+    comingSoon: true,
     image: "/images/events/36.png",
   },
   {
@@ -124,6 +125,7 @@ const ARTICLES = [
     excerpt:
       "The Kriya lineage is not a historical record — it is a living current. This teaching traces the unbroken thread from Babaji through Shri Lahiri Mahasayaji to the present day.",
     href: "/teachings/lineage",
+    comingSoon: true,
     image: "/images/events/37.png",
   },
   {
@@ -142,6 +144,7 @@ const ARTICLES = [
     excerpt:
       "Before technique, there is posture. Before posture, there is intention. This practical guide addresses the most common obstacles beginners face when they first sit to meditate.",
     href: "/teachings/how-to-sit",
+    comingSoon: true,
     image: "/images/events/38.png",
   },
   {
@@ -151,6 +154,7 @@ const ARTICLES = [
     excerpt:
       "Patanjali did not describe Kriyayog as a system — he pointed at the same truth from a different angle. We read the Sutras as a map of what the practice reveals from within.",
     href: "/teachings/yoga-sutras",
+    comingSoon: true,
     image: "/images/events/39.png",
   },
   {
@@ -196,6 +200,7 @@ const ARTICLES = [
     excerpt:
       "You do not need an hour. You do not need incense or silence or a perfect room. You need fifteen minutes, a straight spine and honest attention. Here is where to start.",
     href: "/teachings/morning-practice",
+    comingSoon: true,
     image: "/images/events/40.png",
   },
   {
@@ -205,6 +210,7 @@ const ARTICLES = [
     excerpt:
       "Between the inhale and the exhale lies a threshold. Kumbhaka — the retention — is not about holding air. It is about holding awareness at the edge of the ordinary mind.",
     href: "/teachings/kumbhaka",
+    comingSoon: true,
     image: "/images/events/41.png",
   },
   {
@@ -214,6 +220,7 @@ const ARTICLES = [
     excerpt:
       "The name of this school is drawn from the Sanskrit root meaning ‘without craving.’ This teaching unpacks why non-grasping is not detachment — it is a deeper form of presence.",
     href: "/teachings/nispruh",
+    comingSoon: true,
     image: "/images/events/42.png",
   },
   {
@@ -223,6 +230,7 @@ const ARTICLES = [
     excerpt:
       "Every practitioner lapses. The practice does not punish absence — it simply waits. This note is for anyone who has walked away and wants to return without self-judgement.",
     href: "/teachings/returning",
+    comingSoon: true,
     image: "/images/events/43.png",
   },
   {
@@ -232,6 +240,7 @@ const ARTICLES = [
     excerpt:
       "The goal of Kriya meditation is not to silence the mind — that comes later, if at all. The first real step is simply to watch thoughts arise and pass without being pulled.",
     href: "/teachings/witnessing",
+    comingSoon: true,
     image: "/images/events/44.png",
   },
 ];
@@ -343,15 +352,11 @@ export default function TeachingsClient() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {visibleArticles.length > 0 ? (
-              visibleArticles.map(({ category, readTime, title, excerpt, href, image }) => {
+              visibleArticles.map(({ category, readTime, title, excerpt, href, image, comingSoon }) => {
                 const pillar = getPillar(category);
 
-                return (
-                <motion.li key={title} variants={FADE_UP}>
-                  <Link
-                    href={href}
-                    className="group flex flex-col h-full rounded-2xl border border-[var(--border-soft)]/60 bg-white overflow-hidden hover:shadow-[0_10px_36px_rgba(31,42,68,0.08)] transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pista-green)]/50"
-                  >
+                const cardBody = (
+                  <>
                     <div className="h-44 bg-gradient-to-br from-[#e8e4dc] to-[#d4cfc7] flex items-center justify-center relative overflow-hidden">
                       <Image
                         src={image}
@@ -383,24 +388,46 @@ export default function TeachingsClient() {
                           Pillar {pillar}
                         </span>
 
-                        <span className="inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-[var(--pista-green)]">
-                          Read teaching
-                          <svg
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          >
-                            <path d="M3 8h10M9 4l4 4-4 4" />
-                          </svg>
-                        </span>
+                        {comingSoon ? (
+                          <span className="inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-[var(--text-muted)]/70">
+                            Coming soon
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-[var(--pista-green)]">
+                            Read teaching
+                            <svg
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            >
+                              <path d="M3 8h10M9 4l4 4-4 4" />
+                            </svg>
+                          </span>
+                        )}
                       </div>
                     </div>
-                  </Link>
+                  </>
+                );
+
+                return (
+                <motion.li key={title} variants={FADE_UP}>
+                  {comingSoon ? (
+                    <div className="flex flex-col h-full rounded-2xl border border-[var(--border-soft)]/60 bg-white overflow-hidden">
+                      {cardBody}
+                    </div>
+                  ) : (
+                    <Link
+                      href={href}
+                      className="group flex flex-col h-full rounded-2xl border border-[var(--border-soft)]/60 bg-white overflow-hidden hover:shadow-[0_10px_36px_rgba(31,42,68,0.08)] transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pista-green)]/50"
+                    >
+                      {cardBody}
+                    </Link>
+                  )}
                 </motion.li>
               )})
             ) : (

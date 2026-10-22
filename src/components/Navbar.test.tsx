@@ -54,15 +54,15 @@ describe("Navbar", () => {
     expect(aboutLink).toHaveAttribute("href", "/about-kriya-yoga");
   });
 
-  it("renders dark mode indicator", () => {
+  it("renders theme toggle", () => {
     render(<Navbar />);
-    expect(screen.getByLabelText(/dark mode enabled/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/switch to light mode/i)).toBeInTheDocument();
   });
 
   it("is sticky and fixed to top", () => {
     render(<Navbar />);
     const header = screen.getByRole("banner");
-    expect(header).toHaveClass("fixed", "top-0", "left-0", "right-0", "z-[100]");
+    expect(header).toHaveClass("fixed", "top-0", "left-0", "right-0", "z-50");
   });
 
   it("has proper aria labels for accessibility", () => {
@@ -101,7 +101,7 @@ describe("Navbar", () => {
   it("changes appearance when scrolled", async () => {
     render(<Navbar />);
     const header = screen.getByRole("banner");
-    expect(header).toHaveClass("fixed", "top-0", "left-0", "right-0", "z-[100]");
+    expect(header).toHaveClass("fixed", "top-0", "left-0", "right-0", "z-50");
 
     // Simulate scroll event
     window.scrollY = 50;
