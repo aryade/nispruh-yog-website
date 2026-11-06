@@ -54,7 +54,7 @@ export const EVENTS: Event[] = [
     ],
     cta: { label: "Get event info", href: "/contact?event=timeless-path-of-yog-october-2026" },
     image: "/images/events/timeless-path-of-yog-october-2026.jpeg",
-    isUpcoming: true,
+    past: true,
     accentColor: "#1F4A2E",
   },
   {

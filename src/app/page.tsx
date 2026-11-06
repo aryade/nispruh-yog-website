@@ -10,7 +10,6 @@ import { Hero } from "../components/Hero";
 import WhatIsKriyaYoga from "../components/WhatIsKriyaYoga";
 import Benefits from "../components/Benefits";
 import Programs from "../components/Programs";
-import { UpcomingEventBanner } from "../components/UpcomingEventBanner";
 import { Journey } from "../components/Journey";
 import AboutTeacher from "../components/AboutTeacher";
 import { Testimonials } from "../components/Testimonials";
@@ -32,22 +31,19 @@ export default function HomePage() {
       {/* 4 · Present available offerings */}
       <Programs />
 
-      {/* 5 · Highlight the next opportunity to practice together */}
-      <UpcomingEventBanner />
-
-      {/* 6 · Show where they are on the path */}
+      {/* 5 · Show where they are on the path */}
       <Journey />
 
-      {/* 7 · Build trust through the teacher */}
+      {/* 6 · Build trust through the teacher */}
       <AboutTeacher />
 
-      {/* 8 · Let practitioners speak */}
+      {/* 7 · Let practitioners speak */}
       <Testimonials />
 
-      {/* 9 · Invite action — warmly, without pressure */}
+      {/* 8 · Invite action — warmly, without pressure */}
       <FinalCTA />
 
-      {/* 10 · Open door for direct contact */}
+      {/* 9 · Open door for direct contact */}
       <ContactSection />
     </>
   );
