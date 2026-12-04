@@ -55,7 +55,13 @@ const sections = [
   },
   {
     title: '9. Intellectual Property',
-    content: `All content on this website, including but not limited to text, graphics, logos, images and software, is the property of Nispruhyog or its content suppliers and is protected by international copyright laws. You may not reproduce, distribute, or transmit any content without our prior written permission.`,
+    content: `All photographs, images, text, teachings, and designs on this website are the property of Nispruhyog Kriyayog Parivar and Swami Nispruh Spandan, unless stated otherwise.
+
+Unauthorised copying, reproduction, distribution, or commercial use is prohibited and may result in legal action.
+
+Sharing with credit to nispruhyog.com is welcome for personal, non-commercial use.
+
+To request permission for use beyond personal, non-commercial sharing, please write to info@nispruhyog.com with details of your intended use.`,
   },
   {
     title: '10. User-Generated Content',

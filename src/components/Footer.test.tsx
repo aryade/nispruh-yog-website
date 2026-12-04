@@ -48,7 +48,13 @@ describe("Footer", () => {
   it("includes copyright notice with current year", () => {
     render(<Footer />);
     const currentYear = new Date().getFullYear();
-    expect(screen.getByText(new RegExp(currentYear.toString()))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`© ${currentYear} Nispruhyog Kriyayog Parivar`))).toBeInTheDocument();
+  });
+
+  it("includes prior written permission link to contact page", () => {
+    render(<Footer />);
+    const permissionLink = screen.getByRole("link", { name: /prior written permission/i });
+    expect(permissionLink).toHaveAttribute("href", "/contact");
   });
 
   it("has dark background styling", () => {

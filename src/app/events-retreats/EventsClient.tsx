@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
+import WatermarkedImage from "../../components/WatermarkedImage";
 import { EVENTS, TYPE_COLOUR, type Event, type EventType } from "./eventsData";
 
 /* ── animation variants ───────────────────────────────────────────── */
@@ -65,7 +65,7 @@ function EventCard({ event, variants }: { event: Event; variants: Variants }) {
       {/* Image (if present) */}
       {event.image && (
         <div className="relative w-full flex justify-center bg-[var(--border-soft)]/20">
-          <Image
+          <WatermarkedImage
             src={event.image}
             alt={event.title}
             width={800}

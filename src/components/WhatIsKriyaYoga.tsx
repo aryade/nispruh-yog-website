@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
+import WatermarkedImage from "./WatermarkedImage";
 
 const FADE_UP: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -117,7 +117,7 @@ export default function WhatIsKriyaYoga() {
 
             {/* Image */}
             <div className="relative overflow-hidden rounded-[1.5rem] aspect-[4/5]">
-              <Image
+              <WatermarkedImage
                 src="/images/teacher/WhatsApp%20Image%202026-07-15%20at%2012.51.28.jpeg"
                 alt="Paramahamsa Swami Shri Nispruh Spandanji portrait"
                 fill

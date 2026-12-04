@@ -213,6 +213,25 @@ export default function Footer() {
         </motion.div>
       </div>
 
+      {/* Copyright notice */}
+      <div className="border-t border-white/[0.06] mx-5 sm:mx-8 bg-black/20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="py-6 flex justify-center">
+            <p className="text-[0.75rem] text-white leading-relaxed max-w-4xl text-center">
+              © {new Date().getFullYear()} Nispruhyog Kriyayog Parivar. All rights reserved.
+              Photographs, teachings, and written content may not be copied or reproduced without{" "}
+              <Link
+                href="/contact"
+                className="text-[var(--pista-green)] underline hover:text-[var(--pista-green)]/80 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--pista-green)]"
+              >
+                prior written permission
+              </Link>
+              . Sharing with credit to nispruhyog.com is welcome for personal, non-commercial use.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Bottom bar */}
       <div className="border-t border-white/[0.06] mx-5 sm:mx-8">
         <div className="mx-auto max-w-7xl">

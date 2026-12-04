@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
+import WatermarkedImage from "./WatermarkedImage";
 
 const FADE_UP: Variants = {
   hidden: { opacity: 0, y: 18 },
@@ -54,7 +54,7 @@ export default function AboutTeacher() {
               aria-label="Paramahamsa Swami Shri Nispruh Spandanji — Kriyayog Teacher"
               className="relative z-10 overflow-hidden rounded-[1.5rem] aspect-[3/4]"
             >
-              <Image
+              <WatermarkedImage
                 src="/images/teacher/Swami_Nispruh_Spandan_color_900x1350 copy.png"
                 alt="Paramahamsa Swami Shri Nispruh Spandanji"
                 width={900}

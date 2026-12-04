@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
+import WatermarkedImage from './WatermarkedImage';
 
 interface UpcomingEventBannerProps {
   ctaHref?: string;
@@ -96,7 +96,7 @@ export function UpcomingEventBanner({ ctaHref = '/contact?event=timeless-path-of
             className="flex justify-center order-1 md:order-2"
           >
             <div className="relative w-full max-w-sm md:max-w-none">
-              <Image
+              <WatermarkedImage
                 src="/images/events/timeless-path-of-yog-october-2026.jpeg"
                 alt="Explore the Timeless Path of Yog — discourse by Paramhans Swami Nispruh Spandan, 30 October 2026, Espoo International School"
                 width={600}
