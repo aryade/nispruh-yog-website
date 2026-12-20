@@ -5,20 +5,39 @@ import { motion } from 'framer-motion';
 import WatermarkedImage from './WatermarkedImage';
 
 interface UpcomingEventBannerProps {
+  eventTag?: string;
+  eventTitle?: string;
+  eventDescription?: string;
+  eventDetails?: string[];
+  eventImage?: string;
+  eventImageAlt?: string;
   ctaHref?: string;
   ctaLabel?: string;
+  gradientColors?: string;
 }
 
-export function UpcomingEventBanner({ ctaHref = '/contact?event=timeless-path-of-yog-october-2026', ctaLabel = 'Get event info' }: UpcomingEventBannerProps) {
+export function UpcomingEventBanner({
+  eventTag = 'Upcoming live session · 21 December 2026',
+  eventTitle = 'World Meditation Day',
+  eventDescription = "Join us for a live meditation session on World Meditation Day. 'When the mind becomes silent, the soul begins to speak.' — A sacred gathering in the lineage of Mahavatar Babaji.",
+  eventDetails = [
+    'Format: YouTube Live worldwide',
+    'India Time: 8:30 – 9:00 AM IST',
+    'Finland Time: 5:00 – 5:30 AM',
+  ],
+  eventImage = '/images/events/world-meditation-day-2026.jpg',
+  eventImageAlt = 'World Meditation Day — Live meditation session, 21 December 2026',
+  ctaHref = 'https://www.youtube.com/@KriyayogNispruhyog',
+  ctaLabel = 'Watch on YouTube',
+  gradientColors = 'linear-gradient(135deg, #93C572 0%, #7CB54D 60%, #5F7A61 100%)',
+}: UpcomingEventBannerProps) {
   const isExternalCta = /^https?:\/\//.test(ctaHref);
 
   return (
     <section
       aria-labelledby="upcoming-event-banner-heading"
       className="relative py-12 md:py-20 overflow-hidden"
-      style={{
-        background: 'linear-gradient(135deg, #1F4A2E 0%, #3E6B45 60%, #5F7A61 100%)',
-      }}
+      style={{ background: gradientColors }}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
@@ -39,39 +58,27 @@ export function UpcomingEventBanner({ ctaHref = '/contact?event=timeless-path-of
                   color: '#FFF',
                 }}
               >
-                Upcoming discourse · 30 October 2026
+                {eventTag}
               </span>
             </div>
 
             {/* Heading */}
             <h2 id="upcoming-event-banner-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-              Explore the Timeless Path of Yog
+              {eventTitle}
             </h2>
 
-            {/* Subtext */}
+            {/* Description */}
             <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-md">
-              Explore the 5,000-year-old Yog tradition with Paramhans Shri Nispruh Spandan,
-              an enlightened Kriyayogi in the sacred lineage of Mahavatar Babaji.
+              {eventDescription}
             </p>
 
-            <p className="text-sm md:text-base text-white/90 leading-relaxed max-w-md">
-              Open session — all are welcome. Discover Kriyayog and spiritual traditions.
-            </p>
-
-            {/* Details row */}
+            {/* Details */}
             <div className="flex flex-col gap-3 text-white pt-2">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold">Location:</span>
-                <span className="font-medium">Espoo International School, Class B208</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold">Address:</span>
-                <span className="font-medium">Lillhemtintie 1, 02250 Espoo</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold">Time:</span>
-                <span className="font-medium">17:00 – 19:00 · 30 October 2026</span>
-              </div>
+              {eventDetails.map((detail, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <span className="font-medium">{detail}</span>
+                </div>
+              ))}
             </div>
 
             {/* Button */}
@@ -97,8 +104,8 @@ export function UpcomingEventBanner({ ctaHref = '/contact?event=timeless-path-of
           >
             <div className="relative w-full max-w-sm md:max-w-none">
               <WatermarkedImage
-                src="/images/events/timeless-path-of-yog-october-2026.jpeg"
-                alt="Explore the Timeless Path of Yog — discourse by Paramhans Swami Nispruh Spandan, 30 October 2026, Espoo International School"
+                src={eventImage}
+                alt={eventImageAlt}
                 width={600}
                 height={850}
                 priority
