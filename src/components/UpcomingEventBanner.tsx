@@ -27,7 +27,7 @@ export function UpcomingEventBanner({
   ],
   eventImage = '/images/events/world-meditation-day-2026.jpg',
   eventImageAlt = 'World Meditation Day — Live meditation session, 21 December 2026',
-  ctaHref = 'https://www.youtube.com/@KriyayogNispruhyog',
+  ctaHref = 'https://www.youtube.com/live/xuK20fS-jrk?si=piC8XV0V_rqEB_7o',
   ctaLabel = 'Watch on YouTube',
   gradientColors = 'linear-gradient(135deg, #93C572 0%, #7CB54D 60%, #5F7A61 100%)',
 }: UpcomingEventBannerProps) {

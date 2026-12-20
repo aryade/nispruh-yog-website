@@ -53,7 +53,7 @@ export const EVENTS: Event[] = [
       "India Time: 8:30 – 9:00 AM",
       "Finland Time: 5:00 – 5:30 AM",
     ],
-    cta: { label: "Watch on YouTube", href: "https://www.youtube.com/@KriyayogNispruhyog" },
+    cta: { label: "Watch on YouTube", href: "https://www.youtube.com/live/xuK20fS-jrk?si=piC8XV0V_rqEB_7o" },
     image: "/images/events/world-meditation-day-2026.jpg",
     isUpcoming: true,
     youtubeChannel: "https://www.youtube.com/@KriyayogNispruhyog",
