@@ -21,6 +21,7 @@ export interface Event {
   albumImages?: string[];
   isUpcoming?: boolean;
   accentColor?: string;
+  youtubeChannel?: string;
 }
 
 export const TYPE_COLOUR: Record<EventType, string> = {
@@ -31,6 +32,33 @@ export const TYPE_COLOUR: Record<EventType, string> = {
 };
 
 export const EVENTS: Event[] = [
+  {
+    id: "world-meditation-day-2026",
+    type: "Satsang",
+    title: "World Meditation Day",
+    subtitle: "Live meditation session with Nispruhyog Kriyayog",
+    dateLabel: "21 December 2026",
+    dateISO: "2026-12-21",
+    location: "Online · YouTube Live",
+    locationDetail: "India Time: 8:30 – 9:00 AM · Finland Time: 5:00 – 5:30 AM",
+    duration: "30 minutes · 8:30 – 9:00 AM IST",
+    spotsLeft: null,
+    spotsTotal: 0,
+    price: "Free · YouTube Live",
+    description:
+      "Join us for a live meditation session on World Meditation Day. 'When the mind becomes silent, the soul begins to speak.' — A sacred gathering in the lineage of Mahavatar Babaji.",
+    highlights: [
+      "Live meditation session",
+      "Available worldwide via YouTube",
+      "India Time: 8:30 – 9:00 AM",
+      "Finland Time: 5:00 – 5:30 AM",
+    ],
+    cta: { label: "Watch on YouTube", href: "https://www.youtube.com/@KriyayogNispruhyog" },
+    image: "/images/events/world-meditation-day-2026.jpg",
+    isUpcoming: true,
+    youtubeChannel: "https://www.youtube.com/@KriyayogNispruhyog",
+    accentColor: "#93C572",
+  },
   {
     id: "timeless-path-of-yog-october-2026",
     type: "Satsang",
